@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Baka ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(140deg,#180b20,#47172f,#170d27);
+ color:white;font-family:Georgia,serif;text-align:center;
+ min-height:100vh;overflow-x:hidden;
+}
+section{padding:65px 20px;min-height:90vh;
+ display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{color:#ffb6d5;font-size:38px}
+h2{color:#ffc2dc}
+p{font-size:18px;line-height:1.8;max-width:550px}
+button{
+ background:#ff80b5;color:#351126;border:0;
+ border-radius:30px;padding:14px 25px;
+ font-size:16px;margin:12px;cursor:pointer;
+}
+.card{
+ background:#ffffff12;border:1px solid #ffffff30;
+ padding:28px;border-radius:22px;max-width:550px;width:100%;
+ box-shadow:0 10px 40px #0005;
+}
+.heart{position:fixed;bottom:-30px;animation:float 7s linear infinite;
+ color:#ff85b8;pointer-events:none}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+#letter{display:none}
+#final{display:none}
+.cake{font-size:85px;cursor:pointer}
+.glow{animation:glow 2s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 25px pink}}
+</style>
+</head>
+<body>
+
+<section>
+ <div style="font-size:55px">🎀 💗 🎂</div>
+ <h1 class="glow">Happy Birthday, Baka!</h1>
+ <p>Today isn't just another day...
+ It's the day someone incredibly special came into this world.</p>
+ <button onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">
+ Open Your Surprise 💌
+ </button>
+ <p>Made with love, just for you ❤️</p>
+</section>
+
+<section id="letterSection">
+ <div class="card">
+  <div style="font-size:65px">💌</div>
+  <h2>A Secret Letter For You</h2>
+  <p>There is something I want you to read...</p>
+  <button onclick="openLetter()">Open My Letter</button>
+  <div id="letter">
+   <p>
+   Dear Baka ❤️,<br><br>
+   I don't know if words can explain how special you are to me.
+   You make ordinary moments feel beautiful.
+   Your presence means more than you probably realise.<br><br>
+   I may not be perfect, and I may not always find the right words,
+   but I hope you always know how much you mean to me.<br><br>
+   On your birthday, I wish you endless happiness,
+   beautiful memories and all the dreams your heart holds.<br><br>
+   Thank you for being YOU. 🥹<br><br>
+   Happy Birthday, my Baka! ❤️
+   </p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h1>Reasons You're Special 💗</h1>
+ <div class="card">
+  <p>🌷 Your smile makes my day brighter.</p>
+  <p>🦋 Your presence makes moments memorable.</p>
+  <p>💞 You make me appreciate little things.</p>
+  <p>🌙 You're someone I never want to take for granted.</p>
+  <p>❤️ Simply because you're YOU.</p>
+ </div>
+</section>
+
+<section>
+ <h1>Make A Birthday Wish! 🎂</h1>
+ <div class="cake" onclick="blow()">🎂</div>
+ <p id="cakeText">Tap the cake to make your wish!</p>
+ <button onclick="blow()">Make A Wish ✨</button>
+</section>
+
+<section>
+ <div class="card">
+  <h1>One Last Thing... 🥺</h1>
+  <p>
+   Baka, I hope this new chapter of your life
+   brings you more reasons to smile than ever before.
+   I hope you achieve everything you've dreamed of.
+   <br><br>
+   No matter how many birthdays pass,
+   I hope we keep creating beautiful memories.
+   <br><br>
+   You deserve all the happiness in this world.
+  </p>
+  <button onclick="showFinal()">One Last Surprise ❤️</button>
+  <div id="final">
+   <h1 class="glow">I'M SO LUCKY TO HAVE YOU! 💗</h1>
+   <p>Happy Birthday once again, Baka! 🥹</p>
+   <div style="font-size:55px">❤️ ♾️ 🌷</div>
+  </div>
+ </div>
+</section>
+
+<script>
+function openLetter(){
+ document.getElementById('letter').style.display='block';
+}
+function blow(){
+ document.querySelector('.cake').textContent='✨🎂✨';
+ document.getElementById('cakeText').textContent=
+ 'May all your beautiful wishes come true, Baka! ❤️';
+}
+function showFinal(){
+ document.getElementById('final').style.display='block';
+}
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['❤','💕','💗','🌸'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(15+Math.random()*25)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,500);
+</script>
+</body>
+</html>
